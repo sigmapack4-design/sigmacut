@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGMA CUT — Free AI Video Clipping Tool</title>
+<meta name="description" content="SIGMA CUT: long videos ko AI se viral 9:16 clips mein badlein — auto captions, viral moment detection, bilkul free.">
+<style>
+  :root{
+    --bg:#04070b; --bg2:#060a10; --panel:#0a0f16; --panel2:#0d131c; --line:rgba(255,255,255,.07);
+    --txt:#f5f7fa; --muted:#8a94a6; --muted2:#5d6779;
+    --org:#ff6a1a; --org2:#ff8a3d; --grad:linear-gradient(135deg,#ff7a29,#ff5a12);
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+  body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:hidden;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+  ::selection{background:rgba(255,106,26,.4)}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(4,7,11,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:14px;padding-top:15px;padding-bottom:15px}
+  .logo{font-weight:800;font-size:19px;letter-spacing:.4px;display:flex;align-items:center;gap:2px}
+  .logo .dot{width:8px;height:8px;border-radius:50%;background:var(--org);margin-left:5px;box-shadow:0 0 12px var(--org)}
+  .navlinks{display:flex;gap:30px;margin:0 auto}
+  .navlinks a{font-size:14px;color:var(--muted);font-weight:500;transition:.2s}
+  .navlinks a:hover{color:#fff}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;padding:11px 20px;border-radius:10px;cursor:pointer;border:1px solid transparent;transition:.22s;white-space:nowrap}
+  .btn-org{background:var(--grad);color:#fff;box-shadow:0 8px 26px rgba(255,106,26,.32)}
+  .btn-org:hover{filter:brightness(1.1);transform:translateY(-1px)}
+  .btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--txt)}
+  .btn-ghost:hover{border-color:rgba(255,138,61,.5);color:#fff}
+  .nav .btn{padding:9px 17px;font-size:13.5px}
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center;padding:74px 0 0;position:relative}
+  .badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);
+    border-radius:999px;padding:5px 14px 5px 5px;font-size:13px;color:var(--muted)}
+  .badge .chip{background:var(--grad);color:#fff;font-weight:700;font-size:11.5px;padding:4px 11px;border-radius:999px}
+  .badge b{color:var(--txt);font-weight:600}
+  h1{font-size:clamp(40px,6.2vw,66px);line-height:1.06;font-weight:700;letter-spacing:-1.6px;margin:26px auto 18px;max-width:820px}
+  h1 .hl{background:linear-gradient(120deg,#ffb37a,#ff6a1a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:clamp(15px,2.2vw,17.5px);line-height:1.6;max-width:600px;margin:0 auto}
+  .hero-btns{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+  .hero-btns .btn{padding:13px 24px;font-size:15px}
+
+  /* arc + dashboard */
+  .stage{position:relative;margin-top:44px}
+  .arc{position:absolute;left:50%;top:-58px;transform:translateX(-50%);width:min(880px,100vw);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 50% 0%,rgba(255,122,41,.5),rgba(255,90,18,.16) 34%,transparent 62%);
+    -webkit-mask:radial-gradient(circle,transparent 58%,#000 59%,#000 66%,transparent 67%);
+            mask:radial-gradient(circle,transparent 58%,#000 59%,#000 66%,transparent 67%);
+    animation:arcpulse 5s ease-in-out infinite;pointer-events:none}
+  @keyframes arcpulse{0%,100%{opacity:.75}50%{opacity:1}}
+  .dash{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:20px;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.02) inset,0 -30px 80px rgba(255,106,26,.06) inset;
+    max-width:820px;margin:0 auto;text-align:left;overflow:hidden}
+  .dash-top{display:flex;align-items:center;gap:22px;padding:13px 20px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .dash-top .mini-logo{font-weight:800;font-size:13.5px;display:flex;align-items:center}
+  .dash-top .mini-logo .dot{width:6px;height:6px;border-radius:50%;background:var(--org);margin-left:4px}
+  .dash-top nav{display:flex;gap:18px;margin:0 auto}
+  .dash-top nav span{font-size:12.5px;color:var(--muted2);display:flex;gap:6px;align-items:center}
+  .dash-top nav span.on{color:var(--txt)}
+  .dash-top .avatar{width:26px;height:26px;border-radius:50%;background:var(--grad);flex:none}
+  .dash-body{padding:22px}
+
+  /* tool (inside dash) */
+  .tabs{display:flex;gap:8px;margin-bottom:16px}
+  .tab{flex:1;text-align:center;padding:11px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.03);
+    color:var(--muted);font-weight:600;cursor:pointer;font-size:14.5px;transition:.2s}
+  .tab.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 20px rgba(255,106,26,.3)}
+  .urlrow input{width:100%;background:#070b11;border:1px solid var(--line);border-radius:12px;color:var(--txt);
+    padding:15px 16px;font-size:15px;outline:none}
+  .urlrow input:focus{border-color:rgba(255,138,61,.6)}
+  .drop{border:1.6px dashed rgba(255,255,255,.16);border-radius:12px;padding:26px;text-align:center;color:var(--muted);cursor:pointer;transition:.2s}
+  .drop:hover,.drop.over{border-color:var(--org);color:var(--txt)}
+  .drop b{color:var(--txt)}
+  .opts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .opts label{flex:1;min-width:140px;font-size:12.5px;color:var(--muted);display:block}
+  .opts select{width:100%;margin-top:6px;background:#070b11;border:1px solid var(--line);color:var(--txt);
+    border-radius:11px;padding:12px;font-size:14.5px;outline:none}
+  .cta{margin-top:18px;width:100%;border:0;cursor:pointer;background:var(--grad);color:#fff;font-weight:700;
+    font-size:16.5px;padding:15px;border-radius:12px;transition:.2s;box-shadow:0 12px 32px rgba(255,106,26,.3)}
+  .cta:hover{filter:brightness(1.1);transform:translateY(-1px)}
+  .cta:disabled{opacity:.55;cursor:wait;transform:none}
+  .hint{margin-top:12px;text-align:center;color:var(--muted2);font-size:12.5px}
+  .err{display:none;margin-top:14px;background:#2a0f0d;border:1px solid #5c241a;color:#ffb59d;border-radius:12px;padding:12px 14px;font-size:14px}
+
+  /* progress */
+  .progress-card{display:none;max-width:820px;margin:22px auto 0;background:var(--panel);border:1px solid var(--line);
+    border-radius:20px;padding:24px;text-align:left}
+  .progress-card h3{font-size:18px;margin-bottom:4px}
+  .progress-card p{color:var(--muted);font-size:14px}
+  .bar{height:9px;background:#070b11;border-radius:99px;margin:16px 0 18px;overflow:hidden;border:1px solid var(--line)}
+  .bar i{display:block;height:100%;width:2%;background:var(--grad);border-radius:99px;transition:width .6s ease}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .step{border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center;color:var(--muted);font-size:13px;font-weight:600;background:#070b11}
+  .step .ic{display:block;font-size:18px;margin-bottom:5px}
+  .step.active{color:#fff;background:linear-gradient(180deg,rgba(255,122,41,.25),rgba(255,90,18,.12));border-color:rgba(255,138,61,.55)}
+  .step.done{color:var(--org2);border-color:rgba(255,138,61,.35)}
+
+  /* logo strip */
+  .strip{padding:64px 0 6px;text-align:center}
+  .strip p{color:var(--muted2);font-size:13.5px;margin-bottom:22px}
+  .marquee{overflow:hidden;white-space:nowrap;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .marquee .track{display:inline-block;animation:mq 30s linear infinite}
+  @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .marquee .brand{margin:0 34px;font-size:19px;font-weight:700;color:#3d4657;letter-spacing:.3px;transition:.2s}
+  .marquee .brand:hover{color:#aeb8c8}
+
+  /* sections */
+  section.block{padding:76px 0 6px}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 40px}
+  .sec-head h2{font-size:clamp(28px,4.4vw,40px);font-weight:700;letter-spacing:-.8px;line-height:1.15}
+  .sec-head p{color:var(--muted);margin-top:12px;font-size:15.5px;line-height:1.6}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* bento */
+  .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .bcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;min-height:215px;display:flex;flex-direction:column;transition:.25s;overflow:hidden;position:relative}
+  .bcard:hover{transform:translateY(-4px);border-color:rgba(255,138,61,.4);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+  .bcard h4{font-size:16.5px;margin-bottom:6px}
+  .bcard p{color:var(--muted);font-size:13.5px;line-height:1.55}
+  .bcard .art{margin-top:auto;padding-top:16px}
+  .bcard.tall{grid-row:span 2}
+  .capmock{background:#070b11;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;font-weight:800;font-size:17px;letter-spacing:.4px}
+  .capmock .w{color:#fff}.capmock .a{color:#ffb37a}.capmock .h{background:var(--grad);color:#fff;border-radius:6px;padding:1px 7px}
+  .stat-big{font-size:30px;font-weight:800}
+  .stat-up{color:#7ee2a0;font-size:12.5px;font-weight:700}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip2{border:1px solid var(--line);background:#070b11;color:var(--muted);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
+  .chip2.on{background:var(--grad);color:#fff;border-color:transparent}
+  .phone{margin:6px auto 0;width:118px;height:212px;border-radius:20px;border:1.5px solid rgba(255,255,255,.14);
+    background:linear-gradient(180deg,#131a26,#0a0f16);position:relative;box-shadow:0 0 60px rgba(255,106,26,.22)}
+  .phone::before{content:'';position:absolute;inset:10px;border-radius:13px;background:
+    linear-gradient(180deg,rgba(255,122,41,.85),rgba(255,90,18,.25) 55%,rgba(255,90,18,.05));}
+  .phone .sc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;
+    background:#0a0f16;border:1.5px solid rgba(255,255,255,.25);display:grid;place-items:center;z-index:2}
+  .moment-row{display:flex;align-items:center;gap:10px;background:#070b11;border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-top:8px;font-size:13px}
+  .moment-row .tag{margin-left:auto;font-size:11px;font-weight:700;color:#ffb37a;background:rgba(255,106,26,.13);padding:3px 9px;border-radius:99px}
+  .moment-row .n{width:22px;height:22px;border-radius:7px;background:rgba(255,106,26,.16);color:#ffb37a;font-size:11.5px;font-weight:800;display:grid;place-items:center;flex:none}
+
+  /* split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+  .split h2{font-size:clamp(27px,4vw,38px);font-weight:700;letter-spacing:-.7px;line-height:1.18}
+  .split .txt{color:var(--muted);margin:16px 0 6px;font-size:15.5px;line-height:1.65}
+  .checks{list-style:none;margin:20px 0 26px;display:grid;gap:13px}
+  .checks li{display:flex;gap:11px;align-items:center;font-size:15px;color:#dbe1ea}
+  .ck{width:21px;height:21px;border-radius:6px;background:var(--grad);display:grid;place-items:center;flex:none;box-shadow:0 4px 12px rgba(255,106,26,.35)}
+  .ck svg{width:12px;height:12px}
+  .rings-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:24px;position:relative;overflow:hidden}
+  .rings{position:relative;height:250px;display:grid;place-items:center}
+  .ring{position:absolute;border-radius:50%;border:1.5px solid rgba(255,138,61,.35)}
+  .ring.r1{width:130px;height:130px}.ring.r2{width:200px;height:200px;border-color:rgba(255,138,61,.2)}
+  .ring.r3{width:272px;height:272px;border-color:rgba(255,138,61,.1)}
+  .ring.glow{background:radial-gradient(circle,rgba(255,106,26,.28),transparent 65%);border:0;width:290px;height:290px}
+  .play-medal{width:74px;height:74px;border-radius:50%;background:linear-gradient(180deg,#1a222f,#0d131c);border:1px solid rgba(255,255,255,.16);
+    display:grid;place-items:center;z-index:2;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+
+  /* pricing */
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+  .pcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;transition:.25s}
+  .pcard:hover{transform:translateY(-4px)}
+  .pcard.hot{border-color:rgba(255,122,41,.65);box-shadow:0 0 0 1px rgba(255,122,41,.35),0 24px 60px rgba(255,90,18,.12)}
+  .pcard .price{font-size:33px;font-weight:800;letter-spacing:-.5px}
+  .pcard .plan{font-weight:700;margin:8px 0 6px;font-size:15.5px}
+  .pcard .desc{color:var(--muted);font-size:13.5px;line-height:1.6;min-height:64px}
+  .pcard .btn{justify-content:center;margin:16px 0 20px}
+  .pcard ul{list-style:none;display:grid;gap:12px}
+  .pcard li{display:flex;gap:10px;align-items:center;font-size:13.5px;color:#c9d1de}
+  .pcard .soon{text-align:center;color:var(--muted2);font-size:12px;margin-top:4px}
+
+  /* results */
+  #results{display:none;padding:70px 0 6px}
+  #results h2{font-size:clamp(27px,4.4vw,38px);font-weight:700;text-align:center;letter-spacing:-.7px}
+  #results .rsub{text-align:center;color:var(--muted);margin:10px 0 28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+  .clip{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.25s}
+  .clip:hover{border-color:rgba(255,138,61,.45);transform:translateY(-3px)}
+  .clip video{width:100%;aspect-ratio:9/16;background:#000;display:block;object-fit:cover}
+  .clip .body{padding:14px}
+  .clip .score{display:inline-block;background:var(--grad);color:#fff;font-weight:800;font-size:12.5px;padding:4px 11px;border-radius:999px;margin-bottom:8px}
+  .clip h4{font-size:15.5px;line-height:1.35;min-height:42px}
+  .clip .meta{color:var(--muted);font-size:12.5px;margin:7px 0 12px}
+  .clip .dl{display:block;text-align:center;background:#070b11;border:1px solid rgba(255,138,61,.55);color:#ffb37a;font-weight:700;padding:11px;border-radius:11px;font-size:14.5px;transition:.2s}
+  .clip .dl:hover{background:var(--grad);color:#fff;border-color:transparent}
+
+  /* CTA */
+  .cta-split{display:grid;grid-template-columns:1fr 1.15fr;gap:0;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .cta-left{padding:38px}
+  .cta-left h2{font-size:clamp(26px,3.6vw,36px);font-weight:700;letter-spacing:-.6px;line-height:1.2}
+  .cta-left p{color:var(--muted);margin:14px 0 24px;font-size:15px;line-height:1.6}
+  .cta-right{border-left:1px solid var(--line);background:#070b11;padding:22px}
+  .mock-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .mock-stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+  .mock-stat .k{font-size:10.5px;color:var(--muted2);letter-spacing:.6px}
+  .mock-stat .v{font-size:17px;font-weight:800;margin:3px 0 2px}
+  .mock-row{display:flex;align-items:center;gap:11px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-top:9px;font-size:13.5px}
+  .mock-row .av{width:30px;height:30px;border-radius:9px;flex:none}
+  .mock-row .act{margin-left:auto;color:#ffb37a;font-size:12.5px;font-weight:700}
+  .mock-row small{display:block;color:var(--muted2);font-size:11.5px}
+
+  /* faq + footer */
+  .faq{max-width:760px;margin:0 auto;display:grid;gap:10px}
+  .faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .faq summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq p{color:var(--muted);font-size:14px;line-height:1.6;margin-top:9px}
+  footer{border-top:1px solid var(--line);margin-top:80px;padding:26px 0 34px}
+  .foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .foot .fl{display:flex;gap:22px;margin-left:auto}
+  .foot a{color:var(--muted);font-size:13.5px}
+  .foot a:hover{color:#fff}
+  .foot-note{text-align:center;color:var(--muted2);font-size:12.5px;margin-top:18px}
+
+  @media(max-width:900px){
+    .bento{grid-template-columns:1fr 1fr}
+    .bcard.tall{grid-row:auto}
+    .pricing{grid-template-columns:1fr;max-width:440px;margin:0 auto}
+    .split{grid-template-columns:1fr;gap:28px}
+    .cta-split{grid-template-columns:1fr}
+    .cta-right{border-left:0;border-top:1px solid var(--line)}
+    .navlinks{display:none}
+    .nav .btn{margin-left:auto}
+    .dash-top nav{display:none}
+  }
+  @media(max-width:560px){
+    .bento{grid-template-columns:1fr}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .hero{padding-top:46px}
+    .dash-body{padding:16px}
+    .mock-stats{grid-template-columns:1fr 1fr 1fr;gap:7px}
+    .foot .fl{margin-left:0}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">SIGMA CUT<span class="dot"></span></a>
+    <nav class="navlinks">
+      <a href="#">Home</a><a href="#features">Features</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-org" href="#tool">Start Clipping →</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero">
+    <span class="badge"><span class="chip">What's New</span> <b>AI Clipping Tool v1.0</b> ›</span>
+    <h1>Intelligent Clipping,<br><span class="hl">Powered by AI.</span></h1>
+    <p class="sub">Lambi video ka link do — SIGMA CUT AI sab se viral moments dhoondh kar animated captions ke sath 9:16 clips bana dega. TikTok, Reels aur Shorts ke liye ready.</p>
+    <div class="hero-btns">
+      <a class="btn btn-ghost" href="#how">How It Works →</a>
+      <a class="btn btn-org" href="#tool">Start Clipping →</a>
+    </div>
+
+    <div class="stage" id="tool">
+      <div class="arc"></div>
+      <div class="dash tool">
+        <div class="dash-top">
+          <span class="mini-logo">SIGMA CUT<span class="dot"></span></span>
+          <nav>
+            <span class="on">▦ Dashboard</span><span>✂ Clips</span><span>🎙 Captions</span><span>🔥 Moments</span><span>⚙ Settings</span>
+          </nav>
+          <span class="avatar"></span>
+        </div>
+        <div class="dash-body">
+          <div class="tabs">
+            <div class="tab active" id="tabLink">Paste Link</div>
+            <div class="tab" id="tabUpload">Upload Video</div>
+          </div>
+          <div id="paneLink">
+            <div class="urlrow">
+              <input id="urlInput" type="url" placeholder="YouTube / Facebook video link yahan paste karein…" dir="ltr">
+            </div>
+          </div>
+          <div id="paneUpload" style="display:none">
+            <div class="drop" id="dropZone">
+              <b>Video file yahan drop karein</b> ya click karke select karein<br>
+              <span style="font-size:12.5px">MP4, MKV, WebM, MOV — max 600MB</span>
+              <div id="fileName" style="margin-top:8px;color:#ffb37a;font-weight:700"></div>
+            </div>
+            <input type="file" id="fileInput" accept="video/*" hidden>
+          </div>
+          <div class="opts">
+            <label>Kitni clips chahiye?
+              <select id="numClips">
+                <option value="1">1 Clip</option><option value="2">2 Clips</option>
+                <option value="3" selected>3 Clips</option><option value="4">4 Clips</option><option value="5">5 Clips</option>
+              </select>
+            </label>
+            <label>Video ki language
+              <select id="langSel">
+                <option value="auto" selected>Auto Detect</option><option value="ur">Urdu</option>
+                <option value="hi">Hindi</option><option value="en">English</option>
+              </select>
+            </label>
+          </div>
+          <button class="cta" id="goBtn">Get Viral Clips</button>
+          <div class="err" id="errBox"></div>
+          <p class="hint">Max video length: 30 minutes • Captions automatic lagein ge • Koi sign-up nahi</p>
+        </div>
+      </div>
+
+      <div class="progress-card" id="progressCard">
+        <h3>AI kaam kar raha hai…</h3>
+        <p id="statusMsg">Job shuru ho raha hai…</p>
+        <div class="bar"><i id="barFill"></i></div>
+        <div class="steps">
+          <div class="step" data-stage="downloading"><span class="ic">↓</span>Download</div>
+          <div class="step" data-stage="transcribing"><span class="ic">≋</span>Transcribe</div>
+          <div class="step" data-stage="scoring"><span class="ic">★</span>AI Moments</div>
+          <div class="step" data-stage="rendering"><span class="ic">✂</span>Clips Render</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGO STRIP -->
+  <div class="strip">
+    <p>Creators har roz SIGMA CUT se clips bana rahe hain</p>
+    <div class="marquee"><div class="track" id="mqTrack"></div></div>
+  </div>
+
+  <!-- RESULTS -->
+  <section id="results">
+    <h2>Tumhari Viral Clips Tayyar Hain</h2>
+    <p class="rsub" id="resultsSub"></p>
+    <div class="grid" id="clipGrid"></div>
+    <div style="text-align:center;margin-top:28px">
+      <button class="cta" style="max-width:320px;margin:0 auto" onclick="location.reload()">Aur Video Clip Karo</button>
+    </div>
+  </section>
+
+  <!-- BENTO FEATURES -->
+  <section class="block" id="features">
+    <div class="sec-head reveal">
+      <h2>Sab Kuch Automatic,<br>Ek Hi Tool Mein</h2>
+      <p>Download se lekar captions tak — poora process AI sambhalta hai. Tum bas link do aur clips le jao.</p>
+    </div>
+    <div class="bento">
+      <div class="bcard reveal">
+        <h4>Auto Captions</h4>
+        <p>Word-by-word animated captions, bolne wala lafz highlight hota hai — bilkul pro editors jaisa style.</p>
+        <div class="art"><div class="capmock"><span class="w">YEH</span> <span class="a">TRICK</span> <span class="h">VIRAL</span> <span class="w">HAI</span></div></div>
+      </div>
+      <div class="bcard reveal">
+        <h4>Viral Score</h4>
+        <p>Har clip ko engagement signals par score milta hai — hook, sawal, energy aur pace dekh kar.</p>
+        <div class="art">
+          <div style="display:flex;align-items:baseline;gap:10px"><span class="stat-big">92/100</span><span class="stat-up">▲ 6.9%</span></div>
+          <svg width="100%" height="38" viewBox="0 0 220 38" preserveAspectRatio="none" style="margin-top:8px"><polyline points="0,30 30,24 60,28 90,16 120,20 150,10 180,14 220,4" fill="none" stroke="#ff6a1a" stroke-width="2.4"/></svg>
+        </div>
+      </div>
+      <div class="bcard tall reveal">
+        <h4>9:16 Vertical Reframe</h4>
+        <p>Horizontal video khud vertical ban jati hai — blurred background ke sath, kuch crop nahi hota.</p>
+        <div class="art"><div class="phone"><div class="sc">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffb37a" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+        </div></div></div>
+      </div>
+      <div class="bcard reveal">
+        <h4>AI Moment Detection</h4>
+        <p>Poori video sun kar sab se engaging hisse khud select hote hain.</p>
+        <div class="art">
+          <div class="moment-row"><span class="n">1</span> Hook Moment <span class="tag">0:30</span></div>
+          <div class="moment-row"><span class="n">2</span> Story Peak <span class="tag">1:27</span></div>
+          <div class="moment-row"><span class="n">3</span> Punchline <span class="tag">2:41</span></div>
+        </div>
+      </div>
+      <div class="bcard reveal">
+        <h4>3 Languages</h4>
+        <p>Urdu, Hindi aur English — Whisper AI khud language pehchan leta hai.</p>
+        <div class="art"><div class="chips"><span class="chip2 on">اردو Urdu</span><span class="chip2">हिन्दी Hindi</span><span class="chip2">English</span><span class="chip2">Auto Detect</span></div></div>
+      </div>
+      <div class="bcard reveal">
+        <h4>Free • No Watermark</h4>
+        <p>Koi sign-up nahi, koi watermark nahi. Clips seedha download karo aur post kar do.</p>
+        <div class="art"><div class="chips"><span class="chip2 on">100% FREE</span><span class="chip2">No Sign-up</span><span class="chip2">Full HD</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPLIT / HOW -->
+  <section class="block" id="how">
+    <div class="split">
+      <div class="reveal">
+        <h2>Poori Video Dekhe Baghair, Best Moments Paayein</h2>
+        <p class="txt">Ghanton ki video mein se viral hisse dhoondhna sab se mushkil kaam hai. SIGMA CUT ki AI poori video sunti hai, samajhti hai, aur sirf wohi clips banati hai jo ruk kar dekhne par majboor kar dein.</p>
+        <ul class="checks">
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Whisper AI se lafz-balaafz transcription</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Hook, sawal aur energy par viral scoring</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Animated captions ke sath ready-to-post clips</li>
+        </ul>
+        <a class="btn btn-ghost" href="#tool">Try Karo →</a>
+      </div>
+      <div class="rings-card reveal">
+        <div class="rings">
+          <span class="ring glow"></span><span class="ring r3"></span><span class="ring r2"></span><span class="ring r1"></span>
+          <span class="play-medal">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg>
+          </span>
+        </div>
+        <div class="moment-row"><span class="n">✓</span> Whisper AI — Transcript Ready <span class="tag">DONE</span></div>
+        <div class="moment-row"><span class="n">★</span> Viral Score — 92/100 <span class="tag">TOP</span></div>
+        <div class="moment-row"><span class="n">✂</span> 3 Clips Rendered <span class="tag">9:16</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="block" id="pricing">
+    <div class="sec-head reveal">
+      <h2>Pricing — Sab Ke Liye Free</h2>
+      <p>SIGMA CUT abhi bilkul free hai. Koi card nahi, koi hidden charges nahi — bas clips banao.</p>
+    </div>
+    <div class="pricing">
+      <div class="pcard reveal">
+        <div class="price">Rs 0</div>
+        <div class="plan">Starter</div>
+        <p class="desc">Chhoti videos ke liye perfect shuruaat — roz ke clips asaani se banao.</p>
+        <a class="btn btn-ghost" href="#tool">Get Started</a>
+        <ul>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Roz 3 videos tak</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Auto captions</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> 9:16 vertical clips</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Max 30 min video</li>
+        </ul>
+      </div>
+      <div class="pcard hot reveal">
+        <div class="price">Rs 0</div>
+        <div class="plan">Creator — Free Forever</div>
+        <p class="desc">Creators ke liye poora package: zyada clips, viral scoring aur teeno languages — hamesha free.</p>
+        <a class="btn btn-org" href="#tool">Get Started</a>
+        <ul>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Sab Starter features</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Ek video se 5 clips tak</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Viral Score har clip par</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Urdu • Hindi • English</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> No watermark</li>
+        </ul>
+      </div>
+      <div class="pcard reveal">
+        <div class="price">Pro</div>
+        <div class="plan">Teams — Coming Soon</div>
+        <p class="desc">Agencies aur teams ke liye batch processing aur lambee videos — tayyari jaari hai.</p>
+        <a class="btn btn-ghost" href="#faq">Details</a>
+        <ul>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Batch clipping</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> 2 ghante tak ki videos</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Priority rendering</li>
+        </ul>
+        <div class="soon">Jald araha hai</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="block">
+    <div class="cta-split reveal">
+      <div class="cta-left">
+        <h2>Transform Your Content with Sigma Cut</h2>
+        <p>Ek lambi video se haftay bhar ka content. Pehli clip abhi banao — free hai, sign-up bhi nahi chahiye.</p>
+        <a class="btn btn-org" href="#tool">Abhi Clip Banao →</a>
+      </div>
+      <div class="cta-right">
+        <div class="mock-stats">
+          <div class="mock-stat"><div class="k">TOTAL CLIPS</div><div class="v">1,240</div><svg width="100%" height="20" viewBox="0 0 100 20" preserveAspectRatio="none"><polyline points="0,15 25,10 50,13 75,5 100,8" fill="none" stroke="#ff6a1a" stroke-width="2"/></svg></div>
+          <div class="mock-stat"><div class="k">CAPTIONS</div><div class="v">98.4%</div><svg width="100%" height="20" viewBox="0 0 100 20" preserveAspectRatio="none"><polyline points="0,12 25,14 50,8 75,10 100,4" fill="none" stroke="#ff6a1a" stroke-width="2"/></svg></div>
+          <div class="mock-stat"><div class="k">AVG. SCORE</div><div class="v">86/100</div><svg width="100%" height="20" viewBox="0 0 100 20" preserveAspectRatio="none"><polyline points="0,16 25,9 50,12 75,6 100,3" fill="none" stroke="#ff6a1a" stroke-width="2"/></svg></div>
+        </div>
+        <div class="mock-row"><span class="av" style="background:linear-gradient(135deg,#ff7a29,#b03a00)"></span><span>Podcast Episode 12<small>3 clips • Urdu</small></span><span class="act">Download</span></div>
+        <div class="mock-row"><span class="av" style="background:linear-gradient(135deg,#ffb37a,#ff5a12)"></span><span>Business Talk Show<small>5 clips • Hindi</small></span><span class="act">Download</span></div>
+        <div class="mock-row"><span class="av" style="background:linear-gradient(135deg,#7a3a10,#ff8a3d)"></span><span>Tech Review Long<small>2 clips • English</small></span><span class="act">Download</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="sec-head reveal"><h2>Aksar Sawalat</h2></div>
+    <div class="faq reveal">
+      <details><summary>SIGMA CUT bilkul free hai?</summary><p>Ji haan — abhi tamam features free hain, koi watermark aur koi sign-up nahi.</p></details>
+      <details><summary>Kin websites ke links chalte hain?</summary><p>YouTube aur Facebook ke public video links chal jate hain. Apni file upload karne ka option bhi hai (max 600MB).</p></details>
+      <details><summary>Video kitni lambi ho sakti hai?</summary><p>Abhi max 30 minute ki video support hai. Clips 25–60 second ki banti hain — Shorts/Reels ke liye ideal.</p></details>
+      <details><summary>Captions kis language mein lagte hain?</summary><p>Video ki apni language mein — Urdu, Hindi ya English. Whisper AI khud pehchan leta hai.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="#">SIGMA CUT<span class="dot"></span></a>
+      <div class="fl"><a href="#features">Features</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    </div>
+    <p class="foot-note">SIGMA CUT — Free AI Clipping Tool • SIGMA (LWS)</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="app.js"></script>
+<script>
+  // scroll reveals
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
