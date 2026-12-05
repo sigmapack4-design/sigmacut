@@ -209,19 +209,19 @@ def process(job):
     try:
         src = os.path.join(jd, job.get('src_name', 'source.mp4'))
         if job['source_type'] == 'url':
-            update(job, stage='downloading', progress=8, message='Video download ho raha hai…')
+            update(job, stage='downloading', progress=8, message='Downloading the video…')
             r = run([VENV_PY, '-m', 'yt_dlp', '-f', 'bv*[height<=720]+ba/b[height<=720]/b',
                      '--merge-output-format', 'mp4', '--no-playlist', '-o', src, job['url']],
                     timeout=1200)
             if r.returncode != 0 or not os.path.exists(src):
-                raise RuntimeError('Download fail ho gaya — link check karein. ' + (r.stderr or '')[-300:])
+                raise RuntimeError('Download failed — please check the link. ' + (r.stderr or '')[-300:])
         dur = ffprobe_dur(src)
         if dur <= 0:
             raise RuntimeError('Video file parhi nahi ja saki.')
         if dur > 1800:
             raise RuntimeError('Video 30 minute se lamba hai — v1 mein max 30 min supported hai.')
         update(job, stage='transcribing', progress=25, duration=round(dur, 1),
-               message='Audio transcribe ho raha hai (Whisper AI)…')
+               message='Transcribing audio (Whisper AI)…')
         audio = os.path.join(jd, 'audio.wav')
         r = run(['ffmpeg', '-y', '-v', 'error', '-i', src, '-vn', '-ar', '16000', '-ac', '1', audio])
         if r.returncode != 0:
@@ -237,18 +237,18 @@ def process(job):
         if len(segs) < 2:
             raise RuntimeError('Is video mein clear speech nahi mili — clips nahi ban sakay.')
         update(job, stage='scoring', progress=55, language=transcript['language'],
-               message='AI viral moments dhoondh raha hai…')
+               message='AI is finding viral moments…')
         moments = find_moments(segs, job.get('num_clips', 3))
         if not moments:
             raise RuntimeError('Koi suitable moment nahi mila (video bohat chhota hai?).')
-        update(job, stage='rendering', progress=65, message='Clips render ho rahe hain…', clips=[])
+        update(job, stage='rendering', progress=65, message='Rendering clips…', clips=[])
         clips = []
         for i, m in enumerate(moments):
             clip = render_clip(jd, src, m, i + 1)
             clips.append(clip)
             update(job, clips=clips, progress=65 + int(33 * (i + 1) / len(moments)),
-                   message=f'Clip {i + 1}/{len(moments)} tayyar…')
-        update(job, stage='done', progress=100, message='Clips tayyar hain!', clips=clips)
+                   message=f'Clip {i + 1}/{len(moments)} ready…')
+        update(job, stage='done', progress=100, message='Your clips are ready!', clips=clips)
     except Exception as e:
         update(job, stage='error', message=str(e)[:500])
 
@@ -257,7 +257,7 @@ def start_job(source_type, url=None, num_clips=3, lang='auto'):
     jid = uuid.uuid4().hex[:12]
     os.makedirs(job_path(jid), exist_ok=True)
     job = {'id': jid, 'source_type': source_type, 'url': url, 'num_clips': num_clips,
-           'lang': lang, 'stage': 'queued', 'progress': 2, 'message': 'Job shuru ho raha hai…',
+           'lang': lang, 'stage': 'queued', 'progress': 2, 'message': 'Starting your job…',
            'clips': [], 'created': time.time()}
     with _lock:
         _jobs[jid] = job
