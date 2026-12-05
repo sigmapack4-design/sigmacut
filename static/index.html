@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SIGMA CUT — Free AI Video Clipping Tool</title>
-<meta name="description" content="SIGMA CUT: long videos ko AI se viral 9:16 clips mein badlein — auto captions, viral moment detection, bilkul free.">
+<meta name="description" content="SIGMA CUT: turn long videos into viral 9:16 clips with AI — auto captions, viral moment detection, completely free.">
 <style>
   :root{
     --bg:#04070b; --bg2:#060a10; --panel:#0a0f16; --panel2:#0d131c; --line:rgba(255,255,255,.07);
@@ -255,7 +255,7 @@
   <section class="hero">
     <span class="badge"><span class="chip">What's New</span> <b>AI Clipping Tool v1.0</b> ›</span>
     <h1>Intelligent Clipping,<br><span class="hl">Powered by AI.</span></h1>
-    <p class="sub">Lambi video ka link do — SIGMA CUT AI sab se viral moments dhoondh kar animated captions ke sath 9:16 clips bana dega. TikTok, Reels aur Shorts ke liye ready.</p>
+    <p class="sub">Paste a link to any long video — SIGMA CUT's AI finds the most viral moments and turns them into 9:16 clips with animated captions. Ready for TikTok, Reels and Shorts.</p>
     <div class="hero-btns">
       <a class="btn btn-ghost" href="#how">How It Works →</a>
       <a class="btn btn-org" href="#tool">Start Clipping →</a>
@@ -278,25 +278,25 @@
           </div>
           <div id="paneLink">
             <div class="urlrow">
-              <input id="urlInput" type="url" placeholder="YouTube / Facebook video link yahan paste karein…" dir="ltr">
+              <input id="urlInput" type="url" placeholder="Paste a YouTube / Facebook video link here…" dir="ltr">
             </div>
           </div>
           <div id="paneUpload" style="display:none">
             <div class="drop" id="dropZone">
-              <b>Video file yahan drop karein</b> ya click karke select karein<br>
+              <b>Drop a video file here</b> or click to select<br>
               <span style="font-size:12.5px">MP4, MKV, WebM, MOV — max 600MB</span>
               <div id="fileName" style="margin-top:8px;color:#ffb37a;font-weight:700"></div>
             </div>
             <input type="file" id="fileInput" accept="video/*" hidden>
           </div>
           <div class="opts">
-            <label>Kitni clips chahiye?
+            <label>How many clips?
               <select id="numClips">
                 <option value="1">1 Clip</option><option value="2">2 Clips</option>
                 <option value="3" selected>3 Clips</option><option value="4">4 Clips</option><option value="5">5 Clips</option>
               </select>
             </label>
-            <label>Video ki language
+            <label>Video language
               <select id="langSel">
                 <option value="auto" selected>Auto Detect</option><option value="ur">Urdu</option>
                 <option value="hi">Hindi</option><option value="en">English</option>
@@ -305,13 +305,13 @@
           </div>
           <button class="cta" id="goBtn">Get Viral Clips</button>
           <div class="err" id="errBox"></div>
-          <p class="hint">Max video length: 30 minutes • Captions automatic lagein ge • Koi sign-up nahi</p>
+          <p class="hint">Max video length: 30 minutes • Automatic captions • No sign-up</p>
         </div>
       </div>
 
       <div class="progress-card" id="progressCard">
-        <h3>AI kaam kar raha hai…</h3>
-        <p id="statusMsg">Job shuru ho raha hai…</p>
+        <h3>AI is working…</h3>
+        <p id="statusMsg">Starting your job…</p>
         <div class="bar"><i id="barFill"></i></div>
         <div class="steps">
           <div class="step" data-stage="downloading"><span class="ic">↓</span>Download</div>
@@ -325,35 +325,35 @@
 
   <!-- LOGO STRIP -->
   <div class="strip">
-    <p>Creators har roz SIGMA CUT se clips bana rahe hain</p>
+    <p>Creators make clips with SIGMA CUT every day</p>
     <div class="marquee"><div class="track" id="mqTrack"></div></div>
   </div>
 
   <!-- RESULTS -->
   <section id="results">
-    <h2>Tumhari Viral Clips Tayyar Hain</h2>
+    <h2>Your Viral Clips Are Ready</h2>
     <p class="rsub" id="resultsSub"></p>
     <div class="grid" id="clipGrid"></div>
     <div style="text-align:center;margin-top:28px">
-      <button class="cta" style="max-width:320px;margin:0 auto" onclick="location.reload()">Aur Video Clip Karo</button>
+      <button class="cta" style="max-width:320px;margin:0 auto" onclick="location.reload()">Clip Another Video</button>
     </div>
   </section>
 
   <!-- BENTO FEATURES -->
   <section class="block" id="features">
     <div class="sec-head reveal">
-      <h2>Sab Kuch Automatic,<br>Ek Hi Tool Mein</h2>
-      <p>Download se lekar captions tak — poora process AI sambhalta hai. Tum bas link do aur clips le jao.</p>
+      <h2>Everything Automatic,<br>In One Tool</h2>
+      <p>From download to captions — the AI handles the whole process. You just paste a link and take your clips.</p>
     </div>
     <div class="bento">
       <div class="bcard reveal">
         <h4>Auto Captions</h4>
-        <p>Word-by-word animated captions, bolne wala lafz highlight hota hai — bilkul pro editors jaisa style.</p>
-        <div class="art"><div class="capmock"><span class="w">YEH</span> <span class="a">TRICK</span> <span class="h">VIRAL</span> <span class="w">HAI</span></div></div>
+        <p>Word-by-word animated captions with the spoken word highlighted — just like pro editors do it.</p>
+        <div class="art"><div class="capmock"><span class="w">THIS</span> <span class="a">TRICK</span> <span class="h">IS</span> <span class="w">VIRAL</span></div></div>
       </div>
       <div class="bcard reveal">
         <h4>Viral Score</h4>
-        <p>Har clip ko engagement signals par score milta hai — hook, sawal, energy aur pace dekh kar.</p>
+        <p>Every clip gets a score based on engagement signals — hook, questions, energy and pace.</p>
         <div class="art">
           <div style="display:flex;align-items:baseline;gap:10px"><span class="stat-big">92/100</span><span class="stat-up">▲ 6.9%</span></div>
           <svg width="100%" height="38" viewBox="0 0 220 38" preserveAspectRatio="none" style="margin-top:8px"><polyline points="0,30 30,24 60,28 90,16 120,20 150,10 180,14 220,4" fill="none" stroke="#ff6a1a" stroke-width="2.4"/></svg>
@@ -361,14 +361,14 @@
       </div>
       <div class="bcard tall reveal">
         <h4>9:16 Vertical Reframe</h4>
-        <p>Horizontal video khud vertical ban jati hai — blurred background ke sath, kuch crop nahi hota.</p>
+        <p>Horizontal videos turn vertical automatically — with a blurred background, nothing gets cropped.</p>
         <div class="art"><div class="phone"><div class="sc">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffb37a" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
         </div></div></div>
       </div>
       <div class="bcard reveal">
         <h4>AI Moment Detection</h4>
-        <p>Poori video sun kar sab se engaging hisse khud select hote hain.</p>
+        <p>The AI listens to the full video and selects the most engaging parts itself.</p>
         <div class="art">
           <div class="moment-row"><span class="n">1</span> Hook Moment <span class="tag">0:30</span></div>
           <div class="moment-row"><span class="n">2</span> Story Peak <span class="tag">1:27</span></div>
@@ -377,12 +377,12 @@
       </div>
       <div class="bcard reveal">
         <h4>3 Languages</h4>
-        <p>Urdu, Hindi aur English — Whisper AI khud language pehchan leta hai.</p>
+        <p>Urdu, Hindi and English — Whisper AI detects the language automatically.</p>
         <div class="art"><div class="chips"><span class="chip2 on">اردو Urdu</span><span class="chip2">हिन्दी Hindi</span><span class="chip2">English</span><span class="chip2">Auto Detect</span></div></div>
       </div>
       <div class="bcard reveal">
         <h4>Free • No Watermark</h4>
-        <p>Koi sign-up nahi, koi watermark nahi. Clips seedha download karo aur post kar do.</p>
+        <p>No sign-up, no watermark. Just download your clips and post them.</p>
         <div class="art"><div class="chips"><span class="chip2 on">100% FREE</span><span class="chip2">No Sign-up</span><span class="chip2">Full HD</span></div></div>
       </div>
     </div>
@@ -392,14 +392,14 @@
   <section class="block" id="how">
     <div class="split">
       <div class="reveal">
-        <h2>Poori Video Dekhe Baghair, Best Moments Paayein</h2>
-        <p class="txt">Ghanton ki video mein se viral hisse dhoondhna sab se mushkil kaam hai. SIGMA CUT ki AI poori video sunti hai, samajhti hai, aur sirf wohi clips banati hai jo ruk kar dekhne par majboor kar dein.</p>
+        <h2>Get the Best Moments Without Watching the Whole Video</h2>
+        <p class="txt">Finding the viral parts in hours of video is the hardest part of creating content. SIGMA CUT's AI listens to the whole video, understands it, and makes only the clips that stop the scroll.</p>
         <ul class="checks">
-          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Whisper AI se lafz-balaafz transcription</li>
-          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Hook, sawal aur energy par viral scoring</li>
-          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Animated captions ke sath ready-to-post clips</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Word-by-word transcription with Whisper AI</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Viral scoring based on hooks, questions and energy</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Ready-to-post clips with animated captions</li>
         </ul>
-        <a class="btn btn-ghost" href="#tool">Try Karo →</a>
+        <a class="btn btn-ghost" href="#tool">Try It →</a>
       </div>
       <div class="rings-card reveal">
         <div class="rings">
@@ -418,17 +418,17 @@
   <!-- PRICING -->
   <section class="block" id="pricing">
     <div class="sec-head reveal">
-      <h2>Pricing — Sab Ke Liye Free</h2>
-      <p>SIGMA CUT abhi bilkul free hai. Koi card nahi, koi hidden charges nahi — bas clips banao.</p>
+      <h2>Pricing — Free for Everyone</h2>
+      <p>SIGMA CUT is completely free right now. No card, no hidden charges — just make clips.</p>
     </div>
     <div class="pricing">
       <div class="pcard reveal">
         <div class="price">Rs 0</div>
         <div class="plan">Starter</div>
-        <p class="desc">Chhoti videos ke liye perfect shuruaat — roz ke clips asaani se banao.</p>
+        <p class="desc">The perfect start for short videos — make your daily clips with ease.</p>
         <a class="btn btn-ghost" href="#tool">Get Started</a>
         <ul>
-          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Roz 3 videos tak</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Up to 3 videos a day</li>
           <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Auto captions</li>
           <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> 9:16 vertical clips</li>
           <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Max 30 min video</li>
@@ -437,12 +437,12 @@
       <div class="pcard hot reveal">
         <div class="price">Rs 0</div>
         <div class="plan">Creator — Free Forever</div>
-        <p class="desc">Creators ke liye poora package: zyada clips, viral scoring aur teeno languages — hamesha free.</p>
+        <p class="desc">The full package for creators: more clips, viral scoring and all 3 languages — free forever.</p>
         <a class="btn btn-org" href="#tool">Get Started</a>
         <ul>
-          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Sab Starter features</li>
-          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Ek video se 5 clips tak</li>
-          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Viral Score har clip par</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> All Starter features</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Up to 5 clips per video</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Viral Score on every clip</li>
           <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Urdu • Hindi • English</li>
           <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> No watermark</li>
         </ul>
@@ -450,14 +450,14 @@
       <div class="pcard reveal">
         <div class="price">Pro</div>
         <div class="plan">Teams — Coming Soon</div>
-        <p class="desc">Agencies aur teams ke liye batch processing aur lambee videos — tayyari jaari hai.</p>
+        <p class="desc">Batch processing and longer videos for agencies and teams — in the works.</p>
         <a class="btn btn-ghost" href="#faq">Details</a>
         <ul>
           <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Batch clipping</li>
-          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> 2 ghante tak ki videos</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Videos up to 2 hours</li>
           <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Priority rendering</li>
         </ul>
-        <div class="soon">Jald araha hai</div>
+        <div class="soon">Coming Soon</div>
       </div>
     </div>
   </section>
@@ -467,8 +467,8 @@
     <div class="cta-split reveal">
       <div class="cta-left">
         <h2>Transform Your Content with Sigma Cut</h2>
-        <p>Ek lambi video se haftay bhar ka content. Pehli clip abhi banao — free hai, sign-up bhi nahi chahiye.</p>
-        <a class="btn btn-org" href="#tool">Abhi Clip Banao →</a>
+        <p>A week of content from one long video. Make your first clip now — it's free, no sign-up needed.</p>
+        <a class="btn btn-org" href="#tool">Make a Clip Now →</a>
       </div>
       <div class="cta-right">
         <div class="mock-stats">
@@ -485,12 +485,12 @@
 
   <!-- FAQ -->
   <section class="block" id="faq">
-    <div class="sec-head reveal"><h2>Aksar Sawalat</h2></div>
+    <div class="sec-head reveal"><h2>Frequently Asked Questions</h2></div>
     <div class="faq reveal">
-      <details><summary>SIGMA CUT bilkul free hai?</summary><p>Ji haan — abhi tamam features free hain, koi watermark aur koi sign-up nahi.</p></details>
-      <details><summary>Kin websites ke links chalte hain?</summary><p>YouTube aur Facebook ke public video links chal jate hain. Apni file upload karne ka option bhi hai (max 600MB).</p></details>
-      <details><summary>Video kitni lambi ho sakti hai?</summary><p>Abhi max 30 minute ki video support hai. Clips 25–60 second ki banti hain — Shorts/Reels ke liye ideal.</p></details>
-      <details><summary>Captions kis language mein lagte hain?</summary><p>Video ki apni language mein — Urdu, Hindi ya English. Whisper AI khud pehchan leta hai.</p></details>
+      <details><summary>Is SIGMA CUT really free?</summary><p>Yes — every feature is free right now, with no watermark and no sign-up.</p></details>
+      <details><summary>Which websites' links work?</summary><p>Public video links from YouTube and Facebook work. You can also upload your own file (max 600MB).</p></details>
+      <details><summary>How long can the video be?</summary><p>Videos up to 30 minutes are supported. Clips run 25–60 seconds — ideal for Shorts and Reels.</p></details>
+      <details><summary>What language are the captions in?</summary><p>The video's own language — Urdu, Hindi or English. Whisper AI detects it automatically.</p></details>
     </div>
   </section>
 </main>

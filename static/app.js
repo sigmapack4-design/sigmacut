@@ -98,7 +98,7 @@
         } else if (job.stage === 'error') {
           clearInterval(polling);
           goBtn.disabled = false; goBtn.textContent = 'Get Viral Clips';
-          showErr(job.message || 'Kuch ghalat ho gaya.');
+          showErr(job.message || 'Something went wrong.');
         }
       } catch (e) { /* keep polling */ }
     }, 2000);
@@ -111,13 +111,13 @@
     progressCard.style.display = 'block';
     results.style.display = 'none';
     setSteps('downloading'); barFill.style.width = '4%';
-    statusMsg.textContent = 'Job shuru ho raha hai…';
+    statusMsg.textContent = 'Starting your job…';
     progressCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
     try {
       let jobId;
       if (mode === 'link') {
         const url = urlInput.value.trim();
-        if (!url) throw new Error('Pehle video ka link paste karein.');
+        if (!url) throw new Error('Please paste a video link first.');
         const r = await fetch('/api/process-url', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ url, num_clips: parseInt(num), lang })
@@ -126,8 +126,8 @@
         if (!r.ok) throw new Error(data.detail || 'Server error');
         jobId = data.job_id;
       } else {
-        if (!pickedFile) throw new Error('Pehle video file select karein.');
-        statusMsg.textContent = 'Video upload ho raha hai…';
+        if (!pickedFile) throw new Error('Please select a video file first.');
+        statusMsg.textContent = 'Uploading your video…';
         const fd = new FormData();
         fd.append('file', pickedFile); fd.append('num_clips', num); fd.append('lang', lang);
         const r = await fetch('/api/upload', { method: 'POST', body: fd });
